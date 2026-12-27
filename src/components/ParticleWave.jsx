@@ -9,37 +9,28 @@ export const WAVE_LINKS = [
   { id: "about", label: "About", href: "#about", targetId: "about", sound: "about" },
 ];
 
-function helixPoint(x, width, height, time, index) {
+function waveY(x, width, height, time, index) {
   const nx = x / width;
-  const turns = 2.15;
-  const angle = nx * Math.PI * 2 * turns + time * 0.55 + index * ((Math.PI * 2) / 3);
-  const radius = height * (width < 700 ? 0.07 : 0.11);
-  const y3 = Math.sin(angle) * radius;
-  const z3 = Math.cos(angle) * radius;
-  const focal = height * 1.35;
-  const scale = focal / (focal + z3);
-  const axis = height * (width < 700 ? 0.2 : 0.34);
-  return {
-    x: x + z3 * 0.08,
-    y: axis + y3 * scale,
-    z: z3,
-    scale,
-  };
+  const amp = height * (0.07 + index * 0.018);
+  const base = height * (0.62 + index * 0.055);
+  return (
+    base +
+    Math.sin(nx * Math.PI * 2.15 + time * 0.55 + index * 0.7) * amp +
+    Math.sin(nx * Math.PI * 4.4 - time * 0.32 + index) * amp * 0.28
+  );
 }
 
 function nearestWave(strands, x, y, threshold) {
   let best = -1;
   let bestDist = threshold;
-  let bestZ = Infinity;
   strands.forEach((strand, index) => {
     strand.forEach((point) => {
       const dx = point.x - x;
       const dy = point.y - y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < bestDist - 0.4 || (Math.abs(dist - bestDist) <= 0.4 && point.z < bestZ)) {
+      if (dist < bestDist) {
         best = index;
         bestDist = dist;
-        bestZ = point.z;
       }
     });
   });
@@ -100,60 +91,40 @@ export default function ParticleWave() {
       const width = rect.width;
       const height = rect.height;
       ctx.clearRect(0, 0, width, height);
-      const time = reduced ? 0.7 : timeMs / 1000;
+      const time = reduced ? 0.8 : timeMs / 1000;
       const waves = WAVE_LINKS.length;
-      const dots = Math.max(88, Math.floor(width / 12));
+      const dots = Math.max(70, Math.floor(width / 14));
       const strands = [[], [], []];
-      const drawn = [];
 
       for (let w = 0; w < waves; w += 1) {
         for (let i = 0; i < dots; i += 1) {
           const x = (i / (dots - 1)) * width;
-          const point = helixPoint(x, width, height, time, w);
-          const dx = point.x / width - pointer.x;
-          const dy = point.y / height - pointer.y;
+          const y = waveY(x, width, height, time, w);
+          const dx = x / width - pointer.x;
+          const dy = y / height - pointer.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          const lift = reduced ? 0 : Math.max(0, 1 - dist * 3.2) * 8;
-          const depth = (point.z / (height * 0.11) + 1) / 2;
-          const hoverBoost = activeRef.current === w ? 0.5 : 0;
-          const alpha = Math.min(0.96, 0.22 + (1 - depth) * 0.62 + hoverBoost);
-          const radius = (w === 0 ? 1.45 : 1.2) * (0.72 + (1 - depth) * 0.7) + (activeRef.current === w ? 0.35 : 0);
-          const drawnPoint = { ...point, y: point.y - lift, alpha, radius, wave: w };
-          strands[w].push(drawnPoint);
-          drawn.push(drawnPoint);
+          const lift = reduced ? 0 : Math.max(0, 1 - dist * 3.2) * 10;
+          const hover = activeRef.current === w;
+          const alpha = Math.min(0.98, 0.28 + (1 - w / waves) * 0.5 + (hover ? 0.28 : 0));
+          const radius = (w === 0 ? 1.35 : 1.05) + (hover ? 0.45 : 0);
+          const drawnY = y - lift;
+          strands[w].push({ x, y: drawnY });
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(232, 232, 226, ${alpha})`;
+          ctx.arc(x, drawnY, radius, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
       strandsRef.current = strands;
 
-      for (let i = 0; i < dots; i += 4) {
-        for (let w = 0; w < waves; w += 1) {
-          const a = strands[w][i];
-          const b = strands[(w + 1) % waves][i];
-          if (!a || !b) continue;
-          const rungAlpha = 0.08 + (activeRef.current === w || activeRef.current === (w + 1) % waves ? 0.1 : 0);
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(232, 232, 226, ${rungAlpha})`;
-          ctx.lineWidth = 1;
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-
-      drawn.sort((a, b) => b.z - a.z);
-      drawn.forEach((point) => {
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(244, 244, 240, ${point.alpha})`;
-        ctx.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
       if (pointerRef.current.inside) {
         const hit = nearestWave(strands, pointerRef.current.x, pointerRef.current.y, 22);
         if (hit !== activeRef.current) {
-          const anchor = hit >= 0 ? strands[hit][Math.floor(strands[hit].length * 0.72)] : null;
-          setActiveWaveRef.current(hit, hit >= 0 ? { x: pointerRef.current.x + 14, y: pointerRef.current.y - 18 } : anchor);
+          setActiveWaveRef.current(
+            hit,
+            hit >= 0 ? { x: pointerRef.current.x + 14, y: pointerRef.current.y - 18 } : null
+          );
         } else if (hit >= 0) {
           setLabel({
             text: WAVE_LINKS[hit].label,
