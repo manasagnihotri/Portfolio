@@ -1,0 +1,33 @@
+import ParticleWave from "./ParticleWave";
+import { profile } from "../data/content";
+
+export default function Hero() {
+  return (
+    <section className="hero" id="top">
+      <ParticleWave />
+      <div className="hero-inner">
+        <p className="kicker">AI Engineer · Columbia University</p>
+        <h1>{profile.name}</h1>
+        <p className="hero-copy">
+          AI engineer and Master&apos;s student in Data Science at Columbia University.
+        </p>
+        <div className="hero-actions">
+          <a className="btn btn-solid" href="#projects">
+            See the projects →
+          </a>
+          <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer">
+            GitHub →
+          </a>
+          <a className="btn btn-orange" href={profile.resume} download>
+            Download resume
+          </a>
+        </div>
+        <div className="hero-meta">
+          <span>M.S. Data Science, Columbia University</span>
+          <span>AI Engineer</span>
+          <span>{profile.location}</span>
+        </div>
+      </div>
+    </section>
+  );
+}
