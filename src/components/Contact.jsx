@@ -16,10 +16,16 @@ export default function Contact() {
           <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
             LinkedIn →
           </a>
-          <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer">
+          <a
+            className="btn btn-ghost"
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            data-sound="github"
+          >
             GitHub →
           </a>
-          <a className="btn btn-orange" href={profile.resume} download>
+          <a className="btn btn-orange" href={profile.resume} download data-sound="resume">
             Download resume
           </a>
         </div>

@@ -15,10 +15,16 @@ export default function Hero() {
           <a className="btn btn-solid" href="#projects">
             See the projects →
           </a>
-          <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer">
+          <a
+            className="btn btn-ghost"
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            data-sound="github"
+          >
             GitHub →
           </a>
-          <a className="btn btn-orange" href={profile.resume} download>
+          <a className="btn btn-orange" href={profile.resume} download data-sound="resume">
             Download resume
           </a>
         </div>
