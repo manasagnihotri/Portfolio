@@ -1,25 +1,28 @@
-// Contact Model - Contains contact data
 const contactModel = {
   contactInfo: {
-    heading: "Let's Connect",
-    message: "Always interested in discussing data science, ML, and opportunities to build intelligent systems. Feel free to reach out!",
+    heading: "Let's talk",
+    message:
+      "I am looking for full-time AI Engineer, machine learning, and data roles. Email is the fastest way to reach me.",
     channels: [
       {
         name: "Email",
+        value: "maa2416@columbia.edu",
         url: "mailto:maa2416@columbia.edu",
-        type: "email"
+        type: "email",
       },
       {
         name: "LinkedIn",
-        url: "https://linkedin.com/in/manas-agnihotri",
-        type: "social"
+        value: "linkedin.com/in/manas-agnihotri",
+        url: "https://www.linkedin.com/in/manas-agnihotri",
+        type: "social",
       },
       {
         name: "GitHub",
+        value: "github.com/manasagnihotri",
         url: "https://github.com/manasagnihotri",
-        type: "social"
-      }
-    ]
+        type: "social",
+      },
+    ],
   },
 
   getContactInfo() {
@@ -28,7 +31,7 @@ const contactModel = {
 
   getContactChannels() {
     return this.contactInfo.channels;
-  }
+  },
 };
 
 export default contactModel;

@@ -1,42 +1,32 @@
-import React from 'react';
-import skillsModel from '../models/skillsModel';
+import React from "react";
+import skillsModel from "../models/skillsModel";
 
 export default function SkillsView() {
   const skillCategories = skillsModel.getSkillCategories();
 
-  const colors = [
-    'bg-green-400',
-    'bg-pink-400',
-    'bg-orange-400',
-    'bg-blue-400',
-  ];
-
   return (
-    <section id="skills" className="py-20 px-6 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-5xl md:text-6xl font-bold text-black mb-12 uppercase tracking-tight">
-          TECHNICAL SKILLS
-        </h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillCategories.map((category, index) => (
-            <div 
-              key={index}
-              className={`${colors[index % colors.length]} border-8 border-black p-8 md:p-10 shadow-lg hover:shadow-2xl hover:-translate-y-2 transform transition-all duration-300`}
-              style={{
-                boxShadow: 'inset -4px -4px 0px rgba(0, 0, 0, 0.2), inset 4px 4px 0px rgba(255, 255, 255, 0.3), 0 8px 0px rgba(0, 0, 0, 0.15)'
-              }}
+    <section id="skills" className="scroll-mt-24 bg-paper-100 px-6 py-20">
+      <div className="mx-auto max-w-6xl">
+        <p className="section-kicker">Skills</p>
+        <h2 className="section-title mt-3">Technical skills</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {skillCategories.map((category) => (
+            <article
+              key={category.title}
+              className="rounded-2xl border border-ink-950/10 bg-white p-6 shadow-card"
             >
-              <h3 className="text-2xl md:text-3xl font-black text-black uppercase mb-8 tracking-tight">
-                {category.title}
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill, idx) => (
-                  <span key={idx} className="bg-black text-white px-4 py-2 font-black text-xs md:text-sm uppercase">
+              <h3 className="font-semibold text-ink-950">{category.title}</h3>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-ink-950/10 bg-paper-50 px-3 py-1 text-sm text-ink-800"
+                  >
                     {skill}
                   </span>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
