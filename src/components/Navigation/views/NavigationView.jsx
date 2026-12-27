@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import navigationModel from "../models/navigationModel";
 import navigationController from "../controllers/navigationController";
 
@@ -7,18 +7,32 @@ export default function NavigationView() {
   const socialLinks = navigationModel.getSocialLinks();
   const resumeUrl = navigationModel.getResumeUrl();
   const [open, setOpen] = useState(false);
+  const [pendingSection, setPendingSection] = useState(null);
 
   const handleNav = (id) => {
-    navigationController.handleNavClick(id);
     setOpen(false);
+    setPendingSection(id);
   };
+
+  useEffect(() => {
+    if (!pendingSection || open) return undefined;
+    const sectionId = pendingSection;
+    const timer = window.setTimeout(() => {
+      navigationController.handleNavClick(sectionId);
+      setPendingSection(null);
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [pendingSection, open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-950/10 bg-paper-50/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            setOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="focus-ring font-serif text-lg text-ink-950"
         >
           Manas Agnihotri
