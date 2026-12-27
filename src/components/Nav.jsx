@@ -2,7 +2,7 @@ import { useState } from "react";
 import { profile } from "../data/content";
 
 const links = [
-  { href: "#work", label: "Work" },
+  { href: "#projects", label: "Work" },
   { href: "#experience", label: "Experience" },
   { href: "#about", label: "About" },
 ];

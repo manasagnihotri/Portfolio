@@ -195,8 +195,8 @@ img {
 
 .hero h1 {
   margin: 18px 0 18px;
-  max-width: 14ch;
-  font-size: clamp(42px, 7vw, 84px);
+  max-width: 12ch;
+  font-size: clamp(48px, 8vw, 92px);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -232,7 +232,7 @@ img {
 .pin-scene,
 .pin-static,
 #work,
-#results,
+#loreal,
 #projects,
 #experience,
 #teaching,
@@ -272,9 +272,76 @@ img {
   border: 0;
 }
 
+.loreal-open {
+  position: relative;
+  height: 170vh;
+  border-top: 1px solid var(--line);
+}
+
+.loreal-open.is-static {
+  height: auto;
+  padding: 72px 28px;
+}
+
+.open-sticky {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.loreal-open.is-static .open-sticky {
+  position: static;
+  height: auto;
+  padding: 0;
+}
+
+.open-card {
+  width: min(920px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 32%),
+    var(--bg-elev);
+  padding: 40px;
+  transform: scale(calc(0.78 + (var(--open) * 0.22))) translateY(calc((1 - var(--open)) * 36px));
+  opacity: calc(0.72 + (var(--open) * 0.28));
+}
+
+.open-card h2 {
+  margin: 12px 0 14px;
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.open-card p {
+  max-width: 54ch;
+  color: var(--muted);
+}
+
+.open-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+  opacity: calc(var(--open) * 1);
+}
+
+.open-preview span {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .pin-scene {
   position: relative;
-  height: 420vh;
+  height: 820vh;
   border-top: 1px solid var(--line);
 }
 
@@ -310,29 +377,6 @@ img {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--orange);
-}
-
-.question-switch {
-  display: flex;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.chip {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  border-radius: 999px;
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.chip[aria-pressed="true"] {
-  color: #140c06;
-  background: var(--orange);
-  border-color: var(--orange);
 }
 
 .arch-wrap {
@@ -557,6 +601,64 @@ img {
   border-top: 1px solid var(--line);
 }
 
+.scene-stage {
+  position: relative;
+  min-height: 460px;
+}
+
+.scene-eval {
+  animation: eval-slide 480ms ease;
+}
+
+@keyframes eval-slide {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pin-sticky.is-eval .pin-copy p {
+  max-width: 46ch;
+}
+
+.eval-panel {
+  overflow: auto;
+}
+
+.eval-panel .score-grid {
+  margin-top: 18px;
+}
+
+.eval-panel .score-card {
+  min-height: 0;
+  padding: 18px 16px 20px;
+}
+
+.eval-panel .score-card .value {
+  font-size: clamp(32px, 3.4vw, 48px);
+}
+
+.eval-notes {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.eval-notes p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.static-eval {
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
 .score-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -725,12 +827,6 @@ img {
   text-transform: uppercase;
 }
 
-.team-list {
-  margin: 18px 0 0;
-  padding-left: 18px;
-  color: var(--muted);
-}
-
 .mobile-nav {
   display: none;
 }
@@ -775,8 +871,24 @@ img {
     max-width: none;
   }
 
+  .loreal-open {
+    height: 150vh;
+  }
+
+  .loreal-open.is-static {
+    padding: 56px 16px;
+  }
+
+  .open-card {
+    padding: 24px 18px;
+  }
+
+  .open-preview {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .pin-scene {
-    height: 380vh;
+    height: 780vh;
   }
 
   .pin-sticky,
@@ -812,15 +924,43 @@ img {
     font-size: 14px;
   }
 
-  .question-switch {
-    position: relative;
-    z-index: 3;
-    margin-top: 14px;
+  .arch-wrap,
+  .arch-panel,
+  .scene-stage {
+    min-height: 0;
   }
 
-  .arch-wrap,
-  .arch-panel {
+  .scene-stage {
+    min-height: 280px;
+  }
+
+  .eval-panel .score-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .eval-panel .score-card {
     min-height: 0;
+    padding: 12px 10px 14px;
+  }
+
+  .eval-panel .score-card .value {
+    font-size: 28px;
+  }
+
+  .eval-panel .score-card p {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .eval-notes {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .eval-notes p {
+    font-size: 12px;
   }
 
   .arch-panel {

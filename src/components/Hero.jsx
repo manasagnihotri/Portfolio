@@ -6,15 +6,14 @@ export default function Hero() {
     <section className="hero" id="top">
       <ParticleWave />
       <div className="hero-inner">
-        <p className="kicker">AI Engineer · Columbia</p>
-        <h1>The AI engineer who routes each question to the right system.</h1>
+        <p className="kicker">AI Engineer · Columbia University</p>
+        <h1>{profile.name}</h1>
         <p className="hero-copy">
-          Hybrid retrieval and Text-to-SQL for L&apos;Oréal&apos;s legal contracts, plus NLP
-          pipelines over research literature.
+          AI engineer and Master&apos;s student in Data Science at Columbia University.
         </p>
         <div className="hero-actions">
-          <a className="btn btn-solid" href="#work">
-            See the L&apos;Oréal system →
+          <a className="btn btn-solid" href="#projects">
+            See the projects →
           </a>
           <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer">
             GitHub →
@@ -24,7 +23,7 @@ export default function Hero() {
           </a>
         </div>
         <div className="hero-meta">
-          <span>M.S. Data Science, Columbia</span>
+          <span>M.S. Data Science, Columbia University</span>
           <span>AI Engineer</span>
           <span>{profile.location}</span>
         </div>

@@ -1,7 +1,7 @@
 export const profile = {
   name: "Manas Agnihotri",
   role: "AI Engineer",
-  program: "M.S. Data Science, Columbia",
+  program: "M.S. Data Science, Columbia University",
   email: "maa2416@columbia.edu",
   github: "https://github.com/manasagnihotri",
   linkedin: "https://www.linkedin.com/in/manas-agnihotri",
@@ -14,14 +14,6 @@ export const loreals = {
   title: "L'Oréal hybrid RAG + Text-to-SQL",
   role: "Hybrid Architecture",
   period: "Sep 2026 – Dec 2026",
-  team: [
-    "Jan Barganowski — Quality RAG, data visualization, preliminary analysis",
-    "Prajwal Raghunath — GraphRAG",
-    "Manas Agnihotri — Hybrid Architecture",
-    "Elroy Shi — Text-to-SQL, hybrid model exploration",
-    "Zhen Niu — Text-to-SQL, data preprocessing with local OCR",
-    "Leo (Honglin) Wang — Data preprocessing with local OCR / Docling, Harness front end",
-  ],
   dataset: {
     vendors: 9,
     pdfs: 546,
@@ -46,7 +38,7 @@ export const loreals = {
 export const projects = [
   {
     id: "arinzeh",
-    kicker: "Research · Columbia",
+    kicker: "Research · Columbia University",
     title: "Arinzeh Lab NLP pipeline",
     period: "Jan 2026 – May 2026",
     summary:

@@ -1,7 +1,7 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import LorealOpen from "./components/LorealOpen";
 import LorealScene from "./components/LorealScene";
-import Results from "./components/Results";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Contact, { Footer } from "./components/Contact";
@@ -9,15 +9,15 @@ import Contact, { Footer } from "./components/Contact";
 export default function App() {
   return (
     <>
-      <a className="skip-link" href="#work">
-        Skip to work
+      <a className="skip-link" href="#projects">
+        Skip to projects
       </a>
       <Nav />
       <main>
         <Hero />
-        <LorealScene />
-        <Results />
         <Projects />
+        <LorealOpen />
+        <LorealScene />
         <Experience />
         <Contact />
       </main>

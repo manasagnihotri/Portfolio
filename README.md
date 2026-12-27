@@ -1,8 +1,8 @@
 # Manas Agnihotri — AI Engineer portfolio
 
-Interactive portfolio for Manas Agnihotri, Columbia MS Data Science student and AI Engineer.
+Interactive portfolio for Manas Agnihotri, Columbia University M.S. Data Science student and AI Engineer.
 
-The opening uses a live particle wave. The L'Oréal case study is a pinned scroll scene: a question moves through the hybrid RAG + Text-to-SQL architecture, and the visitor can switch between a clause question and a count question.
+The opening uses a live particle wave. After the projects overview, the L'Oréal case study is a pinned scroll scene: clause questions, count questions, and the evaluation results advance as the visitor scrolls.
 
 ## Run locally
 

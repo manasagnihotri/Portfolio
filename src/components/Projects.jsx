@@ -1,16 +1,35 @@
-import { projects } from "../data/content";
+import { loreals, projects } from "../data/content";
+
+const overview = [
+  {
+    id: "loreal",
+    kicker: "Capstone · L'Oréal",
+    period: loreals.period,
+    title: loreals.title,
+    summary:
+      "A hybrid system that routes clause questions to Quality RAG and supported counts to validated SQL across 533 contract files.",
+    details: [
+      "Manas designed the hybrid architecture for the Columbia University capstone.",
+      "Clause questions retrieve 256-token chunks with BGE-small-en-v1.5, semantic search, and BM25.",
+      "Supported counts run as read-only queries over DuckDB, with coverage notes on the files included.",
+    ],
+    tags: ["Hybrid RAG", "Text-to-SQL", "DuckDB", "Query routing"],
+    href: null,
+  },
+  ...projects,
+];
 
 export default function Projects() {
   return (
     <section className="section" id="projects">
       <div className="section-inner">
         <p className="kicker">Selected work</p>
-        <h2>Shorter case studies</h2>
+        <h2>Projects</h2>
         <p className="lede">
-          Research pipelines, coursework models, and smaller systems built alongside the capstone.
+          Capstone systems, research pipelines, coursework models, and smaller builds.
         </p>
         <div className="project-list">
-          {projects.map((project) => (
+          {overview.map((project) => (
             <article className="project" key={project.id}>
               <div>
                 <p className="kicker">{project.kicker}</p>

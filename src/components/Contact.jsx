@@ -31,7 +31,7 @@ export default function Contact() {
 export function Footer() {
   return (
     <footer className="site-footer">
-      Manas Agnihotri · AI Engineer · Columbia MS Data Science
+      Manas Agnihotri · AI Engineer · Columbia University MS Data Science
     </footer>
   );
 }

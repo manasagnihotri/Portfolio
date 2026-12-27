@@ -34,7 +34,7 @@ export default function Experience() {
       <section className="section" id="teaching">
         <div className="section-inner">
           <p className="kicker">Teaching</p>
-          <h2>Columbia TA roles</h2>
+          <h2>Columbia University TA roles</h2>
           <div className="timeline">
             {teaching.map((role) => (
               <article className="role" key={role.title}>
@@ -59,7 +59,7 @@ export default function Experience() {
       <section className="section" id="about">
         <div className="section-inner">
           <p className="kicker">Education</p>
-          <h2>Columbia, then the work</h2>
+          <h2>Columbia University, then the work</h2>
           <div className="edu-grid">
             {education.map((item) => (
               <article className="edu-card" key={item.degree}>

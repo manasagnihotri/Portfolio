@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loreals } from "../data/content";
 import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 
@@ -27,26 +27,28 @@ const CLAUSE_STEPS = [
 
 const COUNT_STEPS = [
   {
-    kicker: "01 · Question",
+    kicker: "05 · Question",
     title: "A count question arrives",
     body: "“How many PDF files are in folder 05?” Inventory questions need the complete file list, not the passages that happen to rank highest.",
   },
   {
-    kicker: "02 · Router",
+    kicker: "06 · Router",
     title: "The router checks for a supported count",
     body: "If the question matches a supported operation, the hybrid checks arguments and coverage before any SQL runs.",
   },
   {
-    kicker: "03 · SQL",
+    kicker: "07 · SQL",
     title: "The count takes validated SQL",
     body: "A prewritten read-only query runs over DuckDB. File inventories and party-role counts use records that passage retrieval can miss.",
   },
   {
-    kicker: "04 · Coverage",
+    kicker: "08 · Coverage",
     title: "The count comes back with coverage notes",
     body: "If some files are unreadable or missing the needed fields, the answer states which files the result covers.",
   },
 ];
+
+const BEATS = 9;
 
 function RouteFork({ step, clause }) {
   const routed = step >= 2;
@@ -173,15 +175,91 @@ function Trace({ progress }) {
   );
 }
 
+function useCountUp(target, active, reduced) {
+  const [value, setValue] = useState(reduced ? target : 0);
+
+  useEffect(() => {
+    if (reduced) {
+      setValue(target);
+      return undefined;
+    }
+    if (!active) return undefined;
+    const start = performance.now();
+    const duration = 900;
+    let frame = 0;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - t) * (1 - t);
+      setValue(Number((target * eased).toFixed(1)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, reduced, target]);
+
+  return value.toFixed(1);
+}
+
+function EvaluationPanel({ active, reduced }) {
+  const hybrid = useCountUp(loreals.scores.hybrid, active, reduced);
+  const rag = useCountUp(loreals.scores.rag, active, reduced);
+  const sql = useCountUp(loreals.scores.sql, active, reduced);
+
+  return (
+    <div className="arch-panel eval-panel">
+      <div className="arch-head">
+        <span>Evaluation</span>
+        <span>143 questions</span>
+      </div>
+      <div className="score-grid">
+        <article className="score-card">
+          <div className="value">{hybrid}</div>
+          <p>Hybrid: Quality RAG + validated SQL</p>
+        </article>
+        <article className="score-card">
+          <div className="value">{rag}</div>
+          <p>Quality RAG alone</p>
+        </article>
+        <article className="score-card">
+          <div className="value">{sql}</div>
+          <p>Expanded Text-to-SQL</p>
+        </article>
+      </div>
+      <div className="eval-notes">
+        <p>
+          Seven answers improved: four file-inventory questions, two party-role questions, one
+          cost-threshold question. The gain over Quality RAG is {loreals.scores.gain} points.
+          Hybrid used SQL for 16 questions and RAG for 127. Every executed hybrid SQL operation
+          passed a separate source-based numeric check.
+        </p>
+        <p>
+          <span className="limit-label">Limitation. </span>
+          A question asking for the “number of PDF files” missed the count filter, took the RAG
+          path, and returned 0 instead of 41.
+        </p>
+        <p>
+          Dataset: 546 PDFs and 4,287 pages across 9 vendors. After conversion, 13 fully
+          redacted contracts were removed, leaving 533 markdown files.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function beatFromProgress(progress) {
+  return Math.min(BEATS - 1, Math.floor(progress * BEATS));
+}
+
 export default function LorealScene() {
   const reduced = usePrefersReducedMotion();
   const sceneRef = useRef(null);
-  const [mode, setMode] = useState("clause");
   const [progress, setProgress] = useState(0);
 
-  const steps = mode === "clause" ? CLAUSE_STEPS : COUNT_STEPS;
-  const step = Math.min(3, Math.floor(progress * 4));
-  const current = steps[step];
+  const beat = beatFromProgress(progress);
+  const evaluating = beat >= 8;
+  const mode = beat < 4 ? "clause" : "count";
+  const step = beat < 4 ? beat : Math.min(3, beat - 4);
+  const current = beat < 4 ? CLAUSE_STEPS[beat] : COUNT_STEPS[Math.min(3, beat - 4)];
 
   useEffect(() => {
     if (reduced) return undefined;
@@ -206,70 +284,79 @@ export default function LorealScene() {
     };
   }, [reduced]);
 
-  const switcher = useMemo(
-    () => (
-      <div className="question-switch" role="group" aria-label="Question type">
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={mode === "clause"}
-          onClick={() => setMode("clause")}
-        >
-          Clause question
-        </button>
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={mode === "count"}
-          onClick={() => setMode("count")}
-        >
-          Count question
-        </button>
-      </div>
-    ),
-    [mode]
-  );
-
   if (reduced) {
     return (
-      <section className="pin-static" id="work">
+      <section className="pin-static" id="loreal">
         <div className="section-inner">
           <p className="kicker">{loreals.kicker}</p>
           <h2>{loreals.title}</h2>
           <p className="lede">
-            Manas designed the hybrid architecture for a six-person Columbia capstone. A router
-            sends clause questions to Quality RAG and supported counts to validated SQL over
-            DuckDB. Dataset: 533 markdown files after removing fully redacted contracts, across 9
-            vendors.
+            Manas designed the hybrid architecture for a six-person Columbia University capstone.
+            A router sends clause questions to Quality RAG and supported counts to validated SQL
+            over DuckDB. Dataset: 533 markdown files after removing fully redacted contracts,
+            across 9 vendors.
           </p>
-          {switcher}
-          {steps.map((item, index) => (
-            <div className="static-step" key={item.kicker}>
-              <div>
-                <p className="step-index">{item.kicker}</p>
-                <h2>{item.title}</h2>
-                <p>{item.body}</p>
+          {[...CLAUSE_STEPS.map((item, index) => ({ item, mode: "clause", step: index })),
+            ...COUNT_STEPS.map((item, index) => ({ item, mode: "count", step: index }))].map(
+            ({ item, mode: stepMode, step: stepIndex }) => (
+              <div className="static-step" key={item.kicker}>
+                <div>
+                  <p className="step-index">{item.kicker}</p>
+                  <h2>{item.title}</h2>
+                  <p>{item.body}</p>
+                </div>
+                <ArchitecturePanel mode={stepMode} step={stepIndex} />
               </div>
-              <ArchitecturePanel mode={mode} step={index} />
-            </div>
-          ))}
+            )
+          )}
+          <div className="static-eval">
+            <p className="kicker">Evaluation</p>
+            <h2>What the routing changed</h2>
+            <p className="lede">
+              143 contract questions. Hybrid architecture, Manas&apos;s part of the L&apos;Oréal
+              capstone. Mean answer score out of 100, with partial credit.
+            </p>
+            <EvaluationPanel active reduced />
+          </div>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="pin-scene" id="work" ref={sceneRef}>
-      <div className="pin-sticky">
+    <section className="pin-scene" id="loreal" ref={sceneRef}>
+      <div className={`pin-sticky${evaluating ? " is-eval" : ""}`}>
         <div className="pin-copy">
           <p className="kicker">{loreals.kicker} · L&apos;Oréal capstone</p>
-          <p className="step-index">{current.kicker}</p>
-          <h2>{current.title}</h2>
-          <p>{current.body}</p>
-          {switcher}
+          {evaluating ? (
+            <>
+              <p className="step-index">09 · Evaluation</p>
+              <h2>What the routing changed</h2>
+              <p>
+                143 contract questions. Hybrid architecture, Manas&apos;s part of the L&apos;Oréal
+                capstone. Mean answer score out of 100, with partial credit.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="step-index">{current.kicker}</p>
+              <h2>{current.title}</h2>
+              <p>{current.body}</p>
+            </>
+          )}
         </div>
         <div className="arch-wrap">
-          <ArchitecturePanel mode={mode} step={step} />
+          <div className={`scene-stage${evaluating ? " show-eval" : ""}`}>
+            {evaluating ? (
+              <div className="scene-eval">
+                <EvaluationPanel active reduced={false} />
+              </div>
+            ) : (
+              <div className="scene-arch">
+                <ArchitecturePanel mode={mode} step={step} />
+              </div>
+            )}
+          </div>
           <Trace progress={progress} />
         </div>
       </div>
