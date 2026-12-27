@@ -9,8 +9,7 @@ export default function Hero() {
         <p className="kicker">AI Engineer · Columbia University</p>
         <h1>{profile.name}</h1>
         <p className="hero-copy">
-          I&apos;m looking for a full-time role as an AI Engineer, Data Scientist, or Data Analyst.
-          Graduated from Columbia University, December 2026.
+          {"I'm looking for a full-time role as an AI Engineer, Data Scientist, or Data Analyst. Graduated from Columbia University, December 2026."}
         </p>
         <div className="hero-actions">
           <a className="btn btn-solid" href="#projects">
