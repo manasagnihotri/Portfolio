@@ -9,6 +9,9 @@ export const WAVE_LINKS = [
   { id: "about", label: "About", href: "#about", targetId: "about", sound: "about" },
 ];
 
+const REST = { r: 232, g: 232, b: 226 };
+const ACTIVE = { r: 232, g: 120, b: 30 };
+
 function waveY(x, width, height, time, index) {
   const nx = x / width;
   const amp = height * (0.07 + index * 0.018);
@@ -37,12 +40,38 @@ function nearestWave(strands, x, y, threshold) {
   return best;
 }
 
+function mixChannel(from, to, amount) {
+  return Math.round(from + (to - from) * amount);
+}
+
+function textRects(canvas) {
+  const canvasRect = canvas.getBoundingClientRect();
+  return [".hero h1", ".hero-copy"]
+    .map((selector) => document.querySelector(selector))
+    .filter(Boolean)
+    .map((node) => {
+      const rect = node.getBoundingClientRect();
+      return {
+        left: rect.left - canvasRect.left - 8,
+        right: rect.right - canvasRect.left + 8,
+        top: rect.top - canvasRect.top - 6,
+        bottom: rect.bottom - canvasRect.top + 6,
+      };
+    });
+}
+
+function overText(x, y, rects) {
+  return rects.some((rect) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom);
+}
+
 export default function ParticleWave() {
   const canvasRef = useRef(null);
   const reduced = usePrefersReducedMotion();
   const strandsRef = useRef([[], [], []]);
   const activeRef = useRef(-1);
+  const hoverMixRef = useRef([0, 0, 0]);
   const pointerRef = useRef({ x: 0, y: 0, inside: false });
+  const drawRef = useRef(() => {});
   const [active, setActive] = useState(-1);
   const [label, setLabel] = useState(null);
 
@@ -60,6 +89,7 @@ export default function ParticleWave() {
       setLabel(null);
     }
     if (index >= 0 && index !== previous) playSound(WAVE_LINKS[index].sound);
+    if (reduced) drawRef.current(performance.now());
   };
   const setActiveWaveRef = useRef(setActiveWave);
   setActiveWaveRef.current = setActiveWave;
@@ -76,6 +106,7 @@ export default function ParticleWave() {
     const ctx = canvas.getContext("2d");
     let frame = 0;
     let running = true;
+    let lastTime = 0;
     const pointer = { x: 0.5, y: 0.5 };
 
     const resize = () => {
@@ -90,13 +121,23 @@ export default function ParticleWave() {
       const rect = canvas.getBoundingClientRect();
       const width = rect.width;
       const height = rect.height;
+      const dt = lastTime ? Math.min(0.05, (timeMs - lastTime) / 1000) : 0.016;
+      lastTime = timeMs;
+      const ease = reduced ? 1 : 1 - Math.exp(-dt * 9);
+      hoverMixRef.current = hoverMixRef.current.map((amount, index) => {
+        const target = activeRef.current === index ? 1 : 0;
+        return amount + (target - amount) * ease;
+      });
+
       ctx.clearRect(0, 0, width, height);
       const time = reduced ? 0.8 : timeMs / 1000;
       const waves = WAVE_LINKS.length;
       const dots = Math.max(70, Math.floor(width / 14));
       const strands = [[], [], []];
+      const protectedText = textRects(canvas);
 
       for (let w = 0; w < waves; w += 1) {
+        const mix = hoverMixRef.current[w];
         for (let i = 0; i < dots; i += 1) {
           const x = (i / (dots - 1)) * width;
           const y = waveY(x, width, height, time, w);
@@ -104,13 +145,25 @@ export default function ParticleWave() {
           const dy = y / height - pointer.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           const lift = reduced ? 0 : Math.max(0, 1 - dist * 3.2) * 10;
-          const hover = activeRef.current === w;
-          const alpha = Math.min(0.98, 0.28 + (1 - w / waves) * 0.5 + (hover ? 0.28 : 0));
-          const radius = (w === 0 ? 1.35 : 1.05) + (hover ? 0.45 : 0);
           const drawnY = y - lift;
+          const faded = overText(x, drawnY, protectedText);
+          const baseAlpha = 0.28 + (1 - w / waves) * 0.5;
+          const alpha = Math.min(0.98, baseAlpha + mix * 0.22) * (faded ? 0.16 : 1);
+          const radius = (w === 0 ? 1.35 : 1.05) + mix * 0.4;
+          const red = mixChannel(REST.r, ACTIVE.r, mix);
+          const green = mixChannel(REST.g, ACTIVE.g, mix);
+          const blue = mixChannel(REST.b, ACTIVE.b, mix);
           strands[w].push({ x, y: drawnY });
+
+          if (mix > 0.02 && !faded) {
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(${ACTIVE.r}, ${ACTIVE.g}, ${ACTIVE.b}, ${0.16 * mix})`;
+            ctx.arc(x, drawnY, radius + 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
           ctx.beginPath();
-          ctx.fillStyle = `rgba(232, 232, 226, ${alpha})`;
+          ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha})`;
           ctx.arc(x, drawnY, radius, 0, Math.PI * 2);
           ctx.fill();
         }
@@ -118,7 +171,8 @@ export default function ParticleWave() {
 
       strandsRef.current = strands;
 
-      if (pointerRef.current.inside) {
+      const keyboardFocus = document.activeElement && document.activeElement.classList.contains("wave-link");
+      if (pointerRef.current.inside && !keyboardFocus) {
         const hit = nearestWave(strands, pointerRef.current.x, pointerRef.current.y, 22);
         if (hit !== activeRef.current) {
           setActiveWaveRef.current(
@@ -135,6 +189,8 @@ export default function ParticleWave() {
         canvas.style.cursor = hit >= 0 ? "pointer" : "default";
       }
     };
+
+    drawRef.current = draw;
 
     const loop = (timeMs) => {
       if (!running) return;
@@ -156,7 +212,7 @@ export default function ParticleWave() {
       pointer.y = (event.clientY - rect.top) / rect.height;
       const point = localPoint(event);
       pointerRef.current = { ...point, inside: true };
-      if (reduced) draw(0);
+      if (reduced) draw(performance.now());
     };
 
     const onPointerLeave = () => {
@@ -175,7 +231,7 @@ export default function ParticleWave() {
     };
 
     resize();
-    draw(0);
+    draw(performance.now());
     if (!reduced) frame = requestAnimationFrame(loop);
     window.addEventListener("resize", resize);
     canvas.addEventListener("pointermove", onPointerMove);
