@@ -1,7 +1,7 @@
 {
   "name": "manas-portfolio",
   "version": "1.0.0",
-  "description": "Manas Agnihotri - Data Science & ML Engineer Portfolio",
+  "description": "Manas Agnihotri - AI Engineer Portfolio",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",

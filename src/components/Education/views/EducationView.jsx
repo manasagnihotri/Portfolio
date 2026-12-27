@@ -1,47 +1,27 @@
-import React from 'react';
-import educationModel from '../models/educationModel';
-import educationController from '../controllers/educationController';
+import React from "react";
+import educationModel from "../models/educationModel";
 
 export default function EducationView() {
   const educationList = educationModel.getEducation();
 
   return (
-    <section id="education" className="py-20 px-6 bg-blue-50">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-5xl md:text-6xl font-bold text-black mb-12 uppercase tracking-tight">
-          EDUCATION
-        </h2>
-        
-        <div className="space-y-8">
-          {educationList.map((edu, index) => (
-            <div
-              key={index}
-              onClick={() => educationController.handleEducationClick(edu)}
-              className="bg-purple-400 border-8 border-black p-8 md:p-10 shadow-lg hover:shadow-2xl transform transition-all duration-300 hover:-translate-y-3 hover:scale-105 cursor-pointer rounded hover:brightness-110"
-              style={{
-                boxShadow: 'inset -4px -4px 0px rgba(0, 0, 0, 0.2), inset 4px 4px 0px rgba(255, 255, 255, 0.3), 0 8px 0px rgba(0, 0, 0, 0.15)'
-              }}
+    <section id="education" className="scroll-mt-24 px-6 py-20">
+      <div className="mx-auto max-w-6xl">
+        <p className="section-kicker">Education</p>
+        <h2 className="section-title mt-3">Columbia MS, finishing December 2026</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {educationList.map((edu) => (
+            <article
+              key={edu.degree}
+              className="rounded-2xl border border-ink-950/10 bg-white p-6 shadow-card md:p-8"
             >
-              {/* Degree */}
-              <h3 className="text-2xl md:text-3xl font-bold text-black uppercase mb-4 tracking-tight">
-                {edu.degree}
-              </h3>
-
-              {/* Institution and Period */}
-              <p className="text-base md:text-lg font-bold text-black uppercase tracking-wider mb-4">
-                {edu.institution}
+              <p className="text-sm font-medium text-copper-600">{edu.period}</p>
+              <h3 className="mt-3 font-serif text-2xl text-ink-950">{edu.degree}</h3>
+              <p className="mt-2 text-ink-700">
+                {edu.institution} · {edu.location}
               </p>
-
-              {/* Period */}
-              <div className="inline-block bg-black text-white px-4 py-2 font-bold text-xs uppercase tracking-wider mb-4">
-                {edu.period}
-              </div>
-
-              {/* Description */}
-              <p className="text-base text-black font-bold uppercase leading-relaxed">
-                {edu.description}
-              </p>
-            </div>
+              <p className="mt-4 text-sm leading-6 text-ink-700">{edu.description}</p>
+            </article>
           ))}
         </div>
       </div>

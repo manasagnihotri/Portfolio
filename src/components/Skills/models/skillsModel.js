@@ -1,36 +1,73 @@
-// Skills Model - Contains skills data
 const skillsModel = {
   skillCategories: [
     {
-      title: "Languages & Frameworks",
-      skills: ["Python", "Pandas", "NumPy", "Flask", "SQL", "MySQL", "C++", "R"]
+      title: "LLM and agentic systems",
+      skills: [
+        "RAG",
+        "Hybrid Retrieval",
+        "Text-to-SQL",
+        "Agentic Query Routing",
+        "LLM Evaluation",
+        "Context Grounding",
+      ],
     },
     {
-      title: "Data Engineering & Cloud",
-      skills: ["ETL", "AWS", "S3", "Redshift", "Data Modeling", "Web Scraping", "Git"]
+      title: "Retrieval and NLP",
+      skills: [
+        "Embeddings",
+        "BM25",
+        "Vector Search",
+        "BioBERT",
+        "spaCy",
+        "BGE-small-en-v1.5",
+        "Semantic Search",
+        "Source Citations",
+      ],
     },
     {
-      title: "Machine Learning & AI",
-      skills: ["Scikit-Learn", "Feature Engineering", "LLMs", "RAG", "Causal Inference", "SHAP"]
+      title: "Frameworks and backend",
+      skills: [
+        "Python",
+        "SQL",
+        "LangChain",
+        "LlamaIndex",
+        "Flask",
+        "DuckDB",
+        "Neo4j",
+        "NetworkX",
+        "REST APIs",
+        "API Integration",
+      ],
     },
     {
-      title: "Analytics & Visualization",
-      skills: ["Tableau", "Power BI", "Plotly", "Matplotlib", "Seaborn", "Excel"]
-    }
+      title: "Cloud and data systems",
+      skills: [
+        "AWS (S3, Glue, Redshift)",
+        "Snowflake",
+        "ETL/ELT Pipelines",
+        "Data Modeling",
+        "Input Validation",
+        "Data Quality",
+        "Power BI",
+        "Tableau",
+      ],
+    },
+    {
+      title: "Evaluation and reliability",
+      skills: [
+        "Golden Datasets",
+        "LLM-as-Judge",
+        "Answer Grounding",
+        "Citation Quality",
+        "Coverage Checks",
+        "Testing",
+      ],
+    },
   ],
 
   getSkillCategories() {
     return this.skillCategories;
   },
-
-  getSkillsByCategory(category) {
-    const found = this.skillCategories.find(cat => cat.title === category);
-    return found ? found.skills : [];
-  },
-
-  getAllSkills() {
-    return this.skillCategories.flatMap(cat => cat.skills);
-  }
 };
 
 export default skillsModel;

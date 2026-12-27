@@ -1,83 +1,53 @@
-import React, { useState } from 'react';
-import experienceModel from '../models/experienceModel';
-import DetailModalView from '../../DetailModal/views/DetailModalView';
+import React, { useState } from "react";
+import experienceModel from "../models/experienceModel";
+import DetailModalView from "../../DetailModal/views/DetailModalView";
 
 export default function ExperienceView() {
   const experiences = experienceModel.getExperiences();
   const [selectedExperience, setSelectedExperience] = useState(null);
 
-  const handleExperienceClick = (experience) => {
-    setSelectedExperience(experience);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedExperience(null);
-  };
-
-  const colors = [
-    { bg: 'bg-purple-400', border: 'border-black' },
-    { bg: 'bg-blue-400', border: 'border-black' },
-    { bg: 'bg-indigo-400', border: 'border-black' },
-  ];
-
-  const getColor = (index) => colors[index % colors.length];
-
   return (
     <>
-      <section id="experience" className="py-20 px-6 bg-yellow-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-12">
-            <h2 className="text-5xl md:text-6xl font-bold text-black uppercase tracking-tight">
-              Experience
-            </h2>
-          </div>
-          <div className="space-y-8">
-            {experiences.map((exp, index) => {
-              const color = getColor(index);
-              return (
-                <div
-                  key={index}
-                  onClick={() => handleExperienceClick(exp)}
-                  className={`${color.bg} border-8 ${color.border} p-8 md:p-10 cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-3 shadow-lg hover:brightness-110`}
-                  style={{
-                    boxShadow: 'inset -4px -4px 0px rgba(0, 0, 0, 0.2), inset 4px 4px 0px rgba(255, 255, 255, 0.3), 0 8px 0px rgba(0, 0, 0, 0.15)'
-                  }}
-                >
-                  {/* Period */}
-                  <div className="mb-4 inline-block">
-                    <div className="bg-black text-white px-4 py-2 font-black text-xs md:text-sm uppercase tracking-wider">
-                      {exp.period}
+      <section id="experience" className="scroll-mt-24 bg-paper-100 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="section-kicker">Experience</p>
+          <h2 className="section-title mt-3">Industry, research, teaching, and internships</h2>
+          <p className="mt-4 max-w-2xl text-ink-700">
+            AI engineering, data, NLP, and teaching work, listed from newest to oldest.
+          </p>
+
+          <ol className="mt-10 space-y-5">
+            {experiences.map((exp) => (
+              <li key={`${exp.company}-${exp.period}`}>
+                <article className="rounded-2xl border border-ink-950/10 bg-white p-6 shadow-card md:p-8">
+                  <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <div>
+                      <h3 className="font-serif text-2xl text-ink-950">{exp.title}</h3>
+                      <p className="mt-1 text-ink-700">
+                        {exp.company} · {exp.location}
+                      </p>
                     </div>
+                    <p className="text-sm font-medium text-copper-600">{exp.period}</p>
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-3xl md:text-4xl font-black text-black uppercase mb-2 tracking-tight">
-                    {exp.title}
-                  </h3>
-
-                  {/* Company */}
-                  <p className="text-black font-bold text-base md:text-lg mb-6">
-                    {exp.company}
-                  </p>
-
-                  {/* Achievements */}
-                  <ul className="space-y-2 mb-6">
-                    {exp.achievements.slice(0, 2).map((achievement, idx) => (
-                      <li key={idx} className="text-black font-semibold text-sm md:text-base flex items-start gap-3">
-                        <span className="flex-shrink-0">✓</span>
+                  <ul className="mt-5 space-y-3">
+                    {exp.achievements.map((achievement) => (
+                      <li key={achievement} className="flex gap-3 text-sm leading-6 text-ink-700 md:text-base">
+                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-copper-500" />
                         <span>{achievement}</span>
                       </li>
                     ))}
                   </ul>
-
-                  {/* Click to view */}
-                  <div className="text-black font-black text-sm uppercase hover:underline">
-                    Click to view →
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedExperience(exp)}
+                    className="focus-ring mt-5 text-sm font-semibold text-ink-950 underline decoration-copper-500/50 underline-offset-4"
+                  >
+                    Role details
+                  </button>
+                </article>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -85,10 +55,8 @@ export default function ExperienceView() {
         isOpen={!!selectedExperience}
         type="experience"
         data={selectedExperience}
-        onClose={handleCloseModal}
+        onClose={() => setSelectedExperience(null)}
       />
     </>
   );
 }
-
-

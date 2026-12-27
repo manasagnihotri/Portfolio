@@ -1,47 +1,35 @@
-// About Model - Contains about section data
 const aboutModel = {
   description: {
-    intro: "I build computational systems to solve high-stakes challenges in biomedical discovery and infrastructure engineering. I specialize in converting complex, unstructured data into optimized, scalable solutions."
+    intro:
+      "I am finishing an MS in Data Science at Columbia University and looking for full-time roles where I can ship reliable AI and data systems. My work sits at the intersection of retrieval, structured querying, and the data foundations those systems depend on.",
+    detail:
+      "At L'Oréal I designed a hybrid RAG and Text-to-SQL system for contract questions. I have also built NLP pipelines over biomedical papers, taught graduate GIS and performance-evaluation courses at Columbia, and worked on financial analytics, cloud data engineering, and sales forecasting.",
   },
-
-  education: [
-    {
-      degree: "Master of Science in Data Science",
-      institution: "Columbia University",
-      period: "Aug 2025 – Dec 2026"
-    },
-    {
-      degree: "Bachelor of Technology in Computer Science",
-      institution: "SRM Institute of Science and Technology",
-      period: "2021 - 2025"
-    }
-  ],
 
   highlights: [
     {
-      icon: "🧬",
-      title: "Biotech Innovation",
-      description: "Architecting NLP pipelines and LLMs to identify therapeutic targets in Dr. Arinzeh's BME lab"
+      title: "LLM and retrieval systems",
+      description:
+        "Hybrid RAG, Text-to-SQL, query routing, and evaluation with grounding and coverage checks.",
     },
     {
-      icon: "🗺️",
-      title: "Spatial Systems",
-      description: "GIS and Spatial Analysis to optimize mobility and built environment solutions"
+      title: "NLP for research literature",
+      description:
+        "Pipelines over 5,000+ biomedical papers, using BioBERT and spaCy to extract therapeutic targets and supporting evidence.",
     },
     {
-      icon: "⚙️",
-      title: "Engineering Optimization",
-      description: "Stochastic Modeling and Causal Inference for automotive and tunneling sectors"
-    }
+      title: "Data engineering and automation",
+      description:
+        "Contract databases, validation workflows, dashboards, and AWS pipelines with S3, Glue, and Redshift.",
+    },
   ],
 
   getAboutData() {
     return {
       description: this.description,
-      education: this.education,
-      highlights: this.highlights
+      highlights: this.highlights,
     };
-  }
+  },
 };
 
 export default aboutModel;

@@ -1,49 +1,53 @@
-import React from 'react';
-import footerModel from '../models/footerModel';
+import React from "react";
+import footerModel from "../models/footerModel";
 
 export default function FooterView() {
+  const info = footerModel.getFooterInfo();
   const copyright = footerModel.getCopyright();
 
   return (
-    <footer className="border-t-4 border-black bg-white py-16 px-6 mt-20 shadow-lg">
-      <div className="max-w-6xl mx-auto">
-        {/* Quick Links */}
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
-          <div>
-            <h3 className="font-bold text-black uppercase text-sm tracking-wider mb-4">Navigation</h3>
-            <ul className="space-y-2 text-sm text-slate-700">
-              <li><a href="#about" className="hover:text-black font-semibold transition">About</a></li>
-              <li><a href="#experience" className="hover:text-black font-semibold transition">Experience</a></li>
-              <li><a href="#projects" className="hover:text-black font-semibold transition">Projects</a></li>
-              <li><a href="#skills" className="hover:text-black font-semibold transition">Skills</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h3 className="font-bold text-black uppercase text-sm tracking-wider mb-4">Connect</h3>
-            <ul className="space-y-2 text-sm text-slate-700">
-              <li><a href="https://linkedin.com" className="hover:text-black font-semibold transition">LinkedIn</a></li>
-              <li><a href="https://github.com" className="hover:text-black font-semibold transition">GitHub</a></li>
-              <li><a href="mailto:maa2416@columbia.edu" className="hover:text-black font-semibold transition">Email</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-bold text-black uppercase text-sm tracking-wider mb-4">Location</h3>
-            <p className="text-sm text-slate-700 font-semibold">New York, NY</p>
-            <p className="text-sm text-slate-700 font-semibold mt-2">(332) 267-9106</p>
-          </div>
+    <footer className="border-t border-ink-950/10 bg-paper-50 px-6 py-12">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
+        <div>
+          <p className="font-serif text-xl text-ink-950">Manas Agnihotri</p>
+          <p className="mt-2 text-sm text-ink-700">AI Engineer · New York, NY</p>
         </div>
-
-        {/* Divider */}
-        <div className="border-t-2 border-black my-8"></div>
-
-        {/* Copyright */}
-        <div className="text-center">
-          <p className="text-black font-bold text-sm uppercase tracking-wide">{copyright}</p>
-          <p className="text-slate-600 text-xs mt-3">Designed & Built by Manas Agnihotri</p>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-700">Navigate</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li><a className="hover:text-ink-950" href="#about">About</a></li>
+            <li><a className="hover:text-ink-950" href="#experience">Experience</a></li>
+            <li><a className="hover:text-ink-950" href="#projects">Projects</a></li>
+            <li><a className="hover:text-ink-950" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-700">Connect</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li>
+              <a className="hover:text-ink-950" href={info.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a className="hover:text-ink-950" href={info.githubUrl} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a className="hover:text-ink-950" href={`mailto:${info.email}`}>
+                {info.email}
+              </a>
+            </li>
+            <li>
+              <a className="hover:text-ink-950" href={info.resumeUrl} download>
+                Resume
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
+      <p className="mx-auto mt-10 max-w-6xl text-sm text-ink-700">{copyright}</p>
     </footer>
   );
 }

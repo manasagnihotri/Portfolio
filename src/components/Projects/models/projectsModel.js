@@ -1,98 +1,135 @@
-// Projects Model - Contains projects data
 const projectsModel = {
   projects: [
     {
-      title: "PharmaVerse",
-      category: "Data Engineering / AI",
-      subtitle: "Automated Drug Monitoring System • Jan 2025 – May 2025",
-      description: "Web-scraping pipeline ingesting 120,000+ data points from pharmaceutical marketplaces with anomaly detection achieving 90%+ accuracy in flagging counterfeit products.",
-      skills: ["Python", "Scrapy", "Flask", "ML", "Plotly"],
-      detailedDescription: "PharmaVerse is a sophisticated web-scraping and anomaly detection system designed to monitor pharmaceutical marketplaces at scale. The system continuously collects data from multiple pharmaceutical sources, processes over 120,000 data points, and uses machine learning algorithms to identify potentially counterfeit or suspicious products. This helps ensure drug authenticity and safety in the supply chain.",
+      title: "Rabbit Hole Ramp",
+      category: "LLM application",
+      subtitle: "Chrome extension and FastAPI backend",
+      description:
+        "Chrome extension that detects when browsing drifts from work to distracting sites, snapshots open work tabs, and uses Claude to write a short re-entry summary. One click restores the work session.",
+      skills: ["JavaScript", "Chrome MV3", "Python", "FastAPI", "Claude API"],
+      detailedDescription:
+        "Rabbit Hole Ramp is a Manifest V3 Chrome extension with a FastAPI backend. It tracks browsing locally, detects work-to-distraction transitions, and snapshots open work tabs with short page snippets. The backend sends that context to Claude, which returns a 2–3 sentence summary of what the user was doing and what to do next. One click closes the distraction tabs and restores the work tabs. Browsing data stays in chrome.storage.local. Built with team Hoppers for the Pioneering Minds AI: Grayscale Hackathon 2026, Attention Track.",
       outcomes: [
-        "Ingests and processes 120,000+ pharmaceutical data points",
-        "Achieves 90%+ accuracy in counterfeit product detection",
-        "Automated daily monitoring and alerts",
-        "Scalable architecture supporting multiple data sources",
-        "Real-time anomaly detection and reporting"
-      ]
+        "Drift detection for work-to-distraction transitions",
+        "AI re-entry summaries generated from saved work-tab context",
+        "One-click restore of the work session",
+        "Browsing data stored locally in the browser",
+      ],
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/manasagnihotri/Rabbit-Hole-Ramp",
+        },
+      ],
     },
     {
-      title: "Wearable Thyroid Detector for Health Monitoring",
-      category: "HealthTech / IoT / Full-Stack",
-      subtitle: "Biomedical IoT Project • Jul 2024 – Nov 2024",
-      description: "Developed a comprehensive full-stack application with React frontend for real-time thyroid health monitoring. Built end-to-end data pipeline collecting multimodal sensor data (ECG, temperature, ultrasonic) using ESP-32 with ensemble models achieving 95.2% accuracy.",
-      skills: ["React", "IoT", "ESP-32", "ECG", "XGBoost", "Machine Learning"],
-      detailedDescription: "This wearable device project combines hardware, backend, and a modern React frontend to detect thyroid conditions through multiple sensor modalities. The ESP-32 microcontroller collects ECG signals, temperature readings, and ultrasonic measurements. I developed a complete data engineering pipeline to structure this multimodal time-series data and trained sophisticated ensemble machine learning models to predict thyroid dysfunction with clinical-grade accuracy. The React frontend provides an intuitive dashboard for real-time health monitoring, data visualization, and personalized insights.",
+      title: "Tiny Transformer for Next-Token Prediction",
+      category: "Deep learning",
+      subtitle: "Applied Machine Learning, COMS 4995",
+      description:
+        "Decoder-only transformer in PyTorch, trained on Tiny Shakespeare, with a BPE tokenizer, causal multi-head attention, attention visualizations, and a positional-encoding ablation.",
+      skills: ["Python", "PyTorch", "Transformers", "NLP"],
+      detailedDescription:
+        "A PyTorch implementation of a decoder-only transformer for next-token prediction on the Tiny Shakespeare corpus. The project includes a subword BPE tokenizer with a vocabulary of 500, sinusoidal positional encoding, causal multi-head self-attention, and RMSNorm with residual MLP blocks. Training tracks validation perplexity, and attention heatmaps are visualized across layers, heads, and epochs. An ablation study compares the model with and without positional encoding.",
       outcomes: [
-        "95.2% accuracy in thyroid condition prediction",
-        "Responsive React frontend for health monitoring dashboard",
-        "Real-time data visualization and analytics",
-        "Multimodal sensor data integration (ECG, temperature, ultrasonic)",
-        "Comprehensive feature engineering and selection",
-        "Ensemble model approach (Random Forest + XGBoost)",
-        "Validated through k-fold cross-validation",
-        "Potential for wearable medical device application"
-      ]
+        "Validation perplexity of 44.48 with positional encoding, versus 51.49 without",
+        "524K parameters, trained for 12 epochs",
+        "Attention heatmaps across layers, heads, and training epochs",
+        "Fixed seed and saved configs for reproducibility",
+      ],
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/manasagnihotri/aml-hw3-tiny-transformer",
+        },
+      ],
     },
     {
-      title: "Predicting Mobility in Parkinson's",
-      category: "Healthcare ML / Research",
-      subtitle: "Healthcare ML Research • Feb 2024 – May 2024 • Published",
-      description: "Led data science team building predictive framework achieving 98.92% accuracy using clinical and sensor data with SHAP interpretability analysis.",
-      skills: ["Python", "Scikit-Learn", "SHAP", "Healthcare"],
-      detailedDescription: "This research project focused on predicting mobility limitations in Parkinson's disease patients using advanced machine learning and clinical data. Our team combined clinical assessments with sensor-based measurements to build a predictive model. We achieved exceptional accuracy while maintaining interpretability through SHAP (SHapley Additive exPlanations) analysis, enabling clinicians to understand model predictions.",
+      title: "From Trees to Neural Networks",
+      category: "Machine learning",
+      subtitle: "Bank Marketing classification",
+      description:
+        "Comparison of gradient-boosted trees, logistic regression, and multilayer perceptrons for predicting term-deposit subscription on the UCI Bank Marketing dataset.",
+      skills: ["Python", "XGBoost", "scikit-learn", "Jupyter"],
+      detailedDescription:
+        "Applied Machine Learning homework comparing gradient-boosted trees, logistic regression, and multilayer perceptrons on the UCI Bank Marketing dataset. The task is to predict whether a client subscribes to a term deposit. The notebook drops the duration field because it leaks the target, then covers loss curves, feature importance, parameter sensitivity, architecture comparison, and precision-recall curves.",
       outcomes: [
-        "98.92% accuracy in mobility prediction",
-        "Published research findings in peer-reviewed venue",
-        "Leadership of cross-functional data science team",
-        "SHAP-based model interpretability for clinical acceptance",
-        "Integration of clinical and sensor modalities",
-        "Potential to improve patient care planning"
-      ]
+        "Compared GBDT, logistic regression, and MLP models on the same task",
+        "Feature importance and parameter sensitivity analysis",
+        "Precision-recall comparison across models",
+      ],
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/manasagnihotri/HW2",
+        },
+      ],
     },
     {
-      title: "Autonomous Vehicle Management",
-      category: "Mobility / Optimization / Simulation",
-      subtitle: "Fleet Optimization Project • Jun 2024 – Sep 2024",
-      description: "Fleet management system leveraging spatial analytics and optimization algorithms for autonomous vehicles. Achieved efficient routing and resource allocation using Python, GIS, and simulation frameworks.",
-      skills: ["Python", "GIS", "Simulation", "Optimization", "Routing"],
-      detailedDescription: "Developed a scalable fleet management platform for autonomous vehicles, integrating spatial data analysis and advanced optimization techniques. The system simulates real-world traffic scenarios and dynamically allocates resources to maximize efficiency and minimize costs.",
+      title: "Non-Invasive Thyroid Detector",
+      category: "Machine learning",
+      subtitle: "UCI tabular data and Flask app",
+      description:
+        "Predicts thyroid disease from hormone measurements using random forest and XGBoost, served through a Flask app with probability bars and risk levels.",
+      skills: ["Python", "scikit-learn", "XGBoost", "Flask"],
+      detailedDescription:
+        "An end-to-end machine learning pipeline on the UCI thyroid dataset: preprocessing, feature selection, and model comparison across logistic regression, decision tree, random forest, and XGBoost. The selected random forest and XGBoost models are served through a Flask app. Users enter four hormone measurements (TSH, TT4, T4U, and FTI) and receive predictions from random forest, XGBoost, and an ensemble of the two, with probability bars and color-coded risk levels.",
       outcomes: [
-        "Efficient routing and resource allocation",
-        "Integration of GIS and simulation frameworks",
-        "Scalable architecture for large fleets",
-        "Improved operational efficiency in test scenarios"
-      ]
+        "Compared four model families and selected random forest and XGBoost",
+        "Flask interface with predictions from three model options",
+        "Probability visualization and risk-level interpretation",
+      ],
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/manasagnihotri/Non-Invasive-Thyroid-Detector",
+        },
+      ],
     },
     {
-      title: "Heart Disease Detection ML",
-      category: "Healthcare / Machine Learning",
-      subtitle: "Clinical ML Project • Mar 2024 – May 2024",
-      description: "Developed machine learning models to predict heart disease risk using clinical datasets. Achieved high accuracy with ensemble methods and feature engineering in Python (scikit-learn, pandas).",
-      skills: ["Python", "scikit-learn", "pandas", "Ensemble Methods", "Feature Engineering"],
-      detailedDescription: "Built and validated predictive models for heart disease detection using real-world clinical data. Applied feature engineering and ensemble learning to improve accuracy and reliability, supporting early diagnosis and intervention.",
+      title: "OA Text Mining",
+      category: "NLP research",
+      subtitle: "PubMed pipeline and evidence heatmaps",
+      description:
+        "Python pipeline that retrieves osteoarthritis abstracts from PubMed, extracts entities and directional relations, and visualizes co-occurrence and effect direction as heatmaps.",
+      skills: ["Python", "PubMed", "SQLite", "NLP", "Heatmaps"],
+      detailedDescription:
+        "A Python pipeline for text mining osteoarthritis literature. It fetches PubMed abstracts into SQLite, splits sentences, recognizes entities, extracts directional relations, and produces co-occurrence and directional heatmaps. A drill-down command returns the PMID and sentence behind a selected pair. The repository documents dictionary matching and heuristic negation as current limitations.",
       outcomes: [
-        "High accuracy in heart disease prediction",
-        "Robust feature engineering pipeline",
-        "Ensemble model approach",
-        "Potential for clinical deployment"
-      ]
+        "PubMed abstract retrieval stored in SQLite",
+        "Sentence-level entity and relation extraction",
+        "Co-occurrence and directional interaction heatmaps",
+      ],
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/manasagnihotri/oa-text-mining",
+        },
+      ],
     },
     {
-      title: "Tic-Tac-Toe Mini Project",
-      category: "Games / Python / AI",
-      subtitle: "Classic Game Project • Oct 2023",
-      description: "Classic Tic-Tac-Toe game implemented in Python with a simple CLI interface and basic AI opponent. Demonstrates game logic and user interaction.",
-      skills: ["Python", "Game Logic", "CLI", "AI"],
-      detailedDescription: "Developed a command-line Tic-Tac-Toe game featuring a basic AI opponent. The project showcases fundamental game logic, user input handling, and simple AI strategies.",
+      title: "Self-Driving Car Simulation",
+      category: "Simulation",
+      subtitle: "Browser neural-network driving",
+      description:
+        "JavaScript browser simulation of self-driving cars that sense lane borders and traffic, steer with a neural network, and keep the best network in local storage.",
+      skills: ["JavaScript", "Canvas", "Neural Networks", "Simulation"],
+      detailedDescription:
+        "A browser simulation of self-driving cars, written in JavaScript with HTML canvas. Cars use ray sensors to detect road borders and traffic, a feed-forward neural network to choose controls, and a mutation loop across a population of cars. The best network can be saved to or discarded from local storage. A second canvas visualizes the active network.",
       outcomes: [
-        "Functional CLI game with AI opponent",
-        "Demonstrates core game logic",
-        "User-friendly interface",
-        "Educational value for beginners"
-      ]
-    }
+        "Sensor-driven driving in a multi-lane road simulation",
+        "Neural network control with population mutation",
+        "Live visualization of the best car's network",
+      ],
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/manasagnihotri/Autonomous_Vehicle_Management",
+        },
+      ],
+    },
   ],
+
   getProjects() {
     return this.projects;
   },
@@ -100,11 +137,6 @@ const projectsModel = {
   getProjectById(index) {
     return this.projects[index];
   },
-
-  filterBySkill(skill) {
-    return this.projects.filter(project => project.skills.includes(skill));
-  }
 };
 
 export default projectsModel;
-
