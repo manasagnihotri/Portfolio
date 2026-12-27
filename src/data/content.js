@@ -58,7 +58,6 @@ export const projects = [
     ],
     tags: ["BioBERT", "spaCy", "SQL", "PDF extraction", "Heatmaps"],
     href: null,
-    note: "The OA Text Mining repository is private, so this case study is described from the resume and is not linked.",
   },
   {
     id: "rabbit",

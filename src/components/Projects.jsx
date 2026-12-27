@@ -7,8 +7,7 @@ export default function Projects() {
         <p className="kicker">Selected work</p>
         <h2>Shorter case studies</h2>
         <p className="lede">
-          Research, coursework, and public repositories. Descriptions follow the resume or the
-          repository itself.
+          Research pipelines, coursework models, and smaller systems built alongside the capstone.
         </p>
         <div className="project-list">
           {projects.map((project) => (
@@ -27,7 +26,6 @@ export default function Projects() {
                     <li key={detail}>{detail}</li>
                   ))}
                 </ul>
-                {project.note && <p>{project.note}</p>}
                 <div className="tags">
                   {project.tags.map((tag) => (
                     <span className="tag" key={tag}>

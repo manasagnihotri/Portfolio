@@ -6,7 +6,7 @@ const CLAUSE_STEPS = [
   {
     kicker: "01 · Question",
     title: "A legal question arrives",
-    body: "“What does the termination clause require?” The panel stays pinned. Scrolling changes what it shows, and the orange trace draws around it.",
+    body: "“What does the termination clause require?”",
   },
   {
     kicker: "02 · Router",
@@ -48,10 +48,50 @@ const COUNT_STEPS = [
   },
 ];
 
+function RouteFork({ step, clause }) {
+  const routed = step >= 2;
+  const ragLive = routed && clause;
+  const sqlLive = routed && !clause;
+
+  return (
+    <>
+      <svg className="route-fork route-fork-desktop" viewBox="0 0 88 168" aria-hidden="true">
+        <path
+          className={`fork-path${ragLive ? " live" : ""}`}
+          d="M4 84 C 34 84, 42 36, 84 36"
+          fill="none"
+        />
+        <path
+          className={`fork-path${sqlLive ? " live" : ""}`}
+          d="M4 84 C 34 84, 42 132, 84 132"
+          fill="none"
+        />
+        {ragLive && <circle className="fork-dot" r="3.5" cx="84" cy="36" />}
+        {sqlLive && <circle className="fork-dot" r="3.5" cx="84" cy="132" />}
+      </svg>
+      <svg className="route-fork route-fork-mobile" viewBox="0 0 200 40" aria-hidden="true">
+        <path
+          className={`fork-path${ragLive ? " live" : ""}`}
+          d="M100 0 V14 H36 V40"
+          fill="none"
+        />
+        <path
+          className={`fork-path${sqlLive ? " live" : ""}`}
+          d="M100 0 V14 H164 V40"
+          fill="none"
+        />
+        {ragLive && <circle className="fork-dot" r="3.5" cx="36" cy="40" />}
+        {sqlLive && <circle className="fork-dot" r="3.5" cx="164" cy="40" />}
+      </svg>
+    </>
+  );
+}
+
 function ArchitecturePanel({ mode, step }) {
   const clause = mode === "clause";
   const question = clause ? loreals.clauseQuestion : loreals.countQuestion;
   const routeLabel = step < 2 ? "Route pending" : clause ? "RAG route" : "SQL route";
+  const routed = step >= 2;
 
   return (
     <div className="arch-panel">
@@ -60,23 +100,30 @@ function ArchitecturePanel({ mode, step }) {
         <span>{routeLabel}</span>
       </div>
       <div className="question-bar">{step === 0 ? "Waiting for the question…" : question}</div>
-      <div className="arch-flow">
-        <div className={`node${step >= 0 ? " active" : ""}`}>
+      <div className="route-map">
+        <div className={`node route-question${step >= 0 ? " active" : ""}`}>
           <strong>Question</strong>
           <small>{step === 0 ? "Arriving" : "Received"}</small>
         </div>
-        <div className={`flow-line${step >= 1 ? " live" : ""}`} />
-        <div className={`node${step >= 1 ? " active" : ""}`}>
+        <div className={`route-stem${step >= 1 ? " live" : ""}`} aria-hidden="true" />
+        <div className={`node route-router${step >= 1 ? " active" : ""}`}>
           <strong>Router</strong>
           <small>{step < 1 ? "Idle" : step === 1 ? "Waiting" : clause ? "Clause path" : "Count path"}</small>
         </div>
-      </div>
-      <div className="paths" style={{ marginTop: 28 }}>
-        <div className={`node${step >= 2 && clause ? " active" : ""}${step >= 2 && !clause ? " dim" : ""}`}>
+        <RouteFork step={step} clause={clause} />
+        <div
+          className={`node route-rag${routed && clause ? " active" : ""}${routed && !clause ? " dim" : ""}${
+            !routed ? " pending" : ""
+          }`}
+        >
           <strong>Quality RAG</strong>
           <small>256-token chunks · BGE-small · semantic + BM25</small>
         </div>
-        <div className={`node${step >= 2 && !clause ? " active" : ""}${step >= 2 && clause ? " dim" : ""}`}>
+        <div
+          className={`node route-sql${routed && !clause ? " active" : ""}${routed && clause ? " dim" : ""}${
+            !routed ? " pending" : ""
+          }`}
+        >
           <strong>Validated SQL</strong>
           <small>DuckDB · coverage checks · read-only queries</small>
         </div>

@@ -86,8 +86,8 @@ export default function Results() {
         </div>
         <div className="results-notes">
           <p>
-            Dataset context from the report: 546 PDFs and 4,287 pages across 9 vendors. After
-            conversion, 13 fully redacted contracts were removed, leaving 533 markdown files.
+            Dataset: 546 PDFs and 4,287 pages across 9 vendors. After conversion, 13 fully
+            redacted contracts were removed, leaving 533 markdown files.
           </p>
           <div>
             <p className="kicker">Team contributions</p>
