@@ -9,15 +9,15 @@ import Contact, { Footer } from "./components/Contact";
 export default function App() {
   return (
     <>
-      <a className="skip-link" href="#projects">
-        Skip to projects
+      <a className="skip-link" href="#work">
+        Skip to work
       </a>
       <Nav />
       <main>
         <Hero />
-        <Projects />
         <LorealOpen />
         <LorealScene />
+        <Projects />
         <Experience />
         <Contact />
       </main>
