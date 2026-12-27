@@ -30,7 +30,13 @@ export default function Projects() {
         </p>
         <div className="project-list">
           {overview.map((project) => (
-            <article className="project" key={project.id}>
+            <article
+              className="project"
+              key={project.id}
+              tabIndex={0}
+              data-sound="project"
+              data-sound-focus="project"
+            >
               <div>
                 <p className="kicker">{project.kicker}</p>
                 <p className="lede" style={{ marginTop: 10 }}>
