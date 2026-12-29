@@ -7,7 +7,7 @@ export default function Contact() {
         <p className="kicker">Contact</p>
         <h2>Write if the work is a fit</h2>
         <p className="lede">
-          Open to AI Engineer roles. Email is the fastest path. The resume is a PDF download.
+          Open to AI Engineer, Data Scientist, or Data Analyst roles. Email is the fastest path.
         </p>
         <div className="contact-row">
           <a className="btn btn-solid" href={`mailto:${profile.email}`}>

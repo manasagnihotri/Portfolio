@@ -789,9 +789,104 @@ img {
   color: var(--muted);
 }
 
-.project ul {
-  margin: 12px 0 0;
-  padding-left: 18px;
+.project ul,
+.role ul {
+  margin: 14px 0 0;
+  padding-left: 1.15em;
+  list-style: disc;
+}
+
+.project li + li,
+.role li + li {
+  margin-top: 8px;
+}
+
+.project-links {
+  margin-top: 16px;
+}
+
+.project-compact {
+  padding: 22px 0;
+}
+
+.project-compact h3 {
+  font-size: 22px;
+}
+
+.project-interactive {
+  margin-top: 18px;
+}
+
+.pipeline-panel,
+.transformer-panel {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--bg-elev);
+}
+
+.pipeline-steps,
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pipeline-step,
+.view-switch-btn {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pipeline-step span {
+  margin-right: 8px;
+  color: var(--orange);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.pipeline-step.is-active,
+.view-switch-btn.is-active {
+  border-color: var(--orange);
+  color: var(--fg);
+  background: var(--orange-soft);
+}
+
+.pipeline-copy,
+.transformer-panel p {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.transformer-panel img {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.case-study-link {
+  display: inline-flex;
+  margin-top: 14px;
+  color: var(--orange);
+  font-size: 14px;
+}
+
+.case-study-link:hover,
+.case-study-link:focus-visible {
+  text-decoration: underline;
+}
+
+.about-copy {
+  margin-bottom: 8px;
 }
 
 .tags {
@@ -804,12 +899,12 @@ img {
 .tag {
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: #c4c4be;
 }
 
 .timeline {
@@ -838,8 +933,6 @@ img {
 }
 
 .role ul {
-  margin: 12px 0 0;
-  padding-left: 18px;
   color: var(--muted);
 }
 
@@ -882,6 +975,10 @@ img {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.project[tabindex] {
+  cursor: pointer;
 }
 
 .project:focus-visible {
@@ -1135,6 +1232,32 @@ img {
 
   .score-card {
     min-height: 0;
+  }
+}
+
+@media (max-width: 400px) and (max-height: 650px) {
+  .pin-sticky {
+    padding: 12px 16px 78px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-content: start;
+  }
+
+  .pin-copy h2 {
+    font-size: 22px;
+  }
+
+  .pin-copy p,
+  .answer-card p {
+    font-size: 13px;
+  }
+
+  .scene-stage {
+    min-height: 0;
+  }
+
+  .eval-panel {
+    max-height: none;
   }
 }
 

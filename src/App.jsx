@@ -7,8 +7,28 @@ import LorealScene from "./components/LorealScene";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Contact, { Footer } from "./components/Contact";
+import scrollToId from "./utils/scrollToId";
+
+function scrollToHash() {
+  const id = window.location.hash.replace(/^#/, "");
+  if (!id) return;
+  scrollToId(id);
+}
 
 export default function App() {
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(scrollToHash);
+    });
+    const timer = window.setTimeout(scrollToHash, 80);
+    window.addEventListener("hashchange", scrollToHash);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", scrollToHash);
+    };
+  }, []);
+
   useEffect(() => {
     const unlock = () => unlockSound();
     const onPointerOver = (event) => {

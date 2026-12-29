@@ -58,8 +58,14 @@ export default function Experience() {
 
       <section className="section" id="about">
         <div className="section-inner">
-          <p className="kicker">Education</p>
+          <p className="kicker">About</p>
           <h2>Columbia University, then the work</h2>
+          <p className="lede about-copy">
+            I&apos;m Manas Agnihotri. I graduated from Columbia University in December 2026 with a
+            Master of Science in Data Science, and I&apos;m looking for a full-time role as an AI
+            Engineer, Data Scientist, or Data Analyst. The education below is the Columbia University
+            degree and the earlier computer science degree that sit behind that search.
+          </p>
           <div className="edu-grid">
             {education.map((item) => (
               <article className="edu-card" key={item.degree}>
@@ -78,7 +84,7 @@ export default function Experience() {
       <section className="section" id="skills">
         <div className="section-inner">
           <p className="kicker">Skills</p>
-          <h2>The stack behind the routing</h2>
+          <h2>Technical skills</h2>
           <div className="skill-grid">
             {skills.map((group) => (
               <article className="skill-card" key={group.title}>
