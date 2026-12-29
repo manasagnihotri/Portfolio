@@ -12,7 +12,7 @@ import scrollToId from "./utils/scrollToId";
 function scrollToHash() {
   const id = window.location.hash.replace(/^#/, "");
   if (!id) return;
-  scrollToId(id);
+  scrollToId(id, { instant: true });
 }
 
 export default function App() {
@@ -20,11 +20,11 @@ export default function App() {
     const frame = window.requestAnimationFrame(() => {
       window.requestAnimationFrame(scrollToHash);
     });
-    const timer = window.setTimeout(scrollToHash, 80);
+    const timers = [80, 240, 600].map((delay) => window.setTimeout(scrollToHash, delay));
     window.addEventListener("hashchange", scrollToHash);
     return () => {
       window.cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
+      timers.forEach((timer) => window.clearTimeout(timer));
       window.removeEventListener("hashchange", scrollToHash);
     };
   }, []);
