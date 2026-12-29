@@ -39,11 +39,12 @@ export default function LorealOpen() {
     >
       <div className="open-sticky">
         <article className="open-card">
-          <p className="kicker">Capstone · L&apos;Oréal</p>
+          <p className="kicker">Case study · L&apos;Oréal</p>
           <h2>{loreals.title}</h2>
           <p>
-            Hybrid architecture across 533 markdown files and 9 vendors. A router sends clause
-            questions to Quality RAG and supported counts to validated SQL.
+            As an AI Engineer at L&apos;Oréal, I designed a hybrid architecture across 533 markdown
+            files and 9 vendors. A router sends clause questions to Quality RAG and supported counts
+            to validated SQL.
           </p>
           <div className="open-preview" aria-hidden="true">
             <span>Question</span>

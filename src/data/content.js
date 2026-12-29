@@ -14,6 +14,7 @@ export const loreals = {
   title: "L'Oréal hybrid RAG + Text-to-SQL",
   role: "Hybrid Architecture",
   period: "Sep 2026 – Dec 2026",
+  caseStudy: "https://github.com/manasagnihotri/loreal-contract-qa-case-study",
   dataset: {
     vendors: 9,
     pdfs: 546,
@@ -85,7 +86,7 @@ export const projects = [
     id: "thyroid",
     kicker: "ML pipeline · Flask",
     title: "Non-invasive thyroid detector",
-    period: "Public repository",
+    period: "Flask app · UCI thyroid data",
     summary:
       "A Flask app and machine-learning pipeline over UCI thyroid tabular data. Users enter TSH, TT4, T4U, and FTI; Random Forest, XGBoost, and an ensemble return a prediction.",
     details: [
@@ -100,7 +101,7 @@ export const projects = [
     id: "vehicle",
     kicker: "Simulation · JavaScript",
     title: "Self-driving car simulation",
-    period: "Public repository",
+    period: "JavaScript canvas simulation",
     summary:
       "A browser simulation of cars on a multi-lane road. Sensor rays read the road and traffic, and a neural network drives the cars. The best network can be saved and mutated across a population.",
     details: [
@@ -115,12 +116,12 @@ export const projects = [
     id: "heart",
     kicker: "Clinical ML · Notebook",
     title: "Heart disease detection",
-    period: "Public repository",
+    period: "Clinical classification notebook",
     summary:
-      "A notebook that predicts heart disease from clinical parameters such as age, chest pain type, resting blood pressure, cholesterol, and exercise stress-test fields.",
+      "A notebook that asks whether clinical measurements can predict heart disease, using fields such as age, chest pain type, resting blood pressure, cholesterol, and exercise stress-test results.",
     details: [
-      "The repository frames the task as predicting whether a patient has heart disease from clinical measurements.",
-      "The data dictionary covers features including trestbps, chol, thalach, oldpeak, ca, and thal, with target as the label.",
+      "The problem is a binary classification: given a patient's clinical parameters, predict whether heart disease is present.",
+      "The approach walks through the clinical feature set, including blood pressure, cholesterol, maximum heart rate, exercise-induced ST depression, vessel counts, and the thalium stress result, then trains a classifier against the disease label.",
     ],
     tags: ["Python", "Clinical features", "Classification"],
     href: "https://github.com/manasagnihotri/Heart-Disease-Detection-ML",
@@ -271,6 +272,8 @@ export const skills = [
       "LangChain",
       "LlamaIndex",
       "Flask",
+      "FastAPI",
+      "PyTorch",
       "DuckDB",
       "Neo4j",
       "NetworkX",
@@ -288,6 +291,9 @@ export const skills = [
       "Data modeling",
       "Input validation",
       "Data quality",
+      "Power BI",
+      "Tableau",
+      "R",
     ],
   },
   {

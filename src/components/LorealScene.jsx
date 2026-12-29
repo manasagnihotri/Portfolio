@@ -241,6 +241,16 @@ function EvaluationPanel({ active, reduced }) {
           Dataset: 546 PDFs and 4,287 pages across 9 vendors. After conversion, 13 fully
           redacted contracts were removed, leaving 533 markdown files.
         </p>
+        <p>
+          <a
+            className="case-study-link"
+            href={loreals.caseStudy}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read the case study →
+          </a>
+        </p>
       </div>
     </div>
   );
@@ -291,9 +301,9 @@ export default function LorealScene() {
           <p className="kicker">{loreals.kicker}</p>
           <h2>{loreals.title}</h2>
           <p className="lede">
-            Manas designed the hybrid architecture for a six-person Columbia University capstone.
-            A router sends clause questions to Quality RAG and supported counts to validated SQL
-            over DuckDB. Dataset: 533 markdown files after removing fully redacted contracts,
+            As an AI Engineer at L&apos;Oréal, I designed the hybrid architecture. A router sends
+            clause questions to Quality RAG and supported counts to validated SQL over DuckDB.
+            Dataset: 533 markdown files after removing 13 fully redacted contracts from 546 PDFs,
             across 9 vendors.
           </p>
           {[...CLAUSE_STEPS.map((item, index) => ({ item, mode: "clause", step: index })),
@@ -313,8 +323,8 @@ export default function LorealScene() {
             <p className="kicker">Evaluation</p>
             <h2>What the routing changed</h2>
             <p className="lede">
-              143 contract questions. Hybrid architecture, Manas&apos;s part of the L&apos;Oréal
-              capstone. Mean answer score out of 100, with partial credit.
+              143 contract questions. I designed the hybrid architecture. Mean answer score out of
+              100, with partial credit.
             </p>
             <EvaluationPanel active reduced />
           </div>
@@ -327,14 +337,24 @@ export default function LorealScene() {
     <section className="pin-scene" id="loreal" ref={sceneRef}>
       <div className={`pin-sticky${evaluating ? " is-eval" : ""}`}>
         <div className="pin-copy">
-          <p className="kicker">{loreals.kicker} · L&apos;Oréal capstone</p>
+          <p className="kicker">{loreals.kicker} · L&apos;Oréal</p>
           {evaluating ? (
             <>
               <p className="step-index">09 · Evaluation</p>
               <h2>What the routing changed</h2>
               <p>
-                143 contract questions. Hybrid architecture, Manas&apos;s part of the L&apos;Oréal
-                capstone. Mean answer score out of 100, with partial credit.
+                143 contract questions. I designed the hybrid architecture. Mean answer score out of
+                100, with partial credit.
+              </p>
+              <p>
+                <a
+                  className="case-study-link"
+                  href={loreals.caseStudy}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Read the case study →
+                </a>
               </p>
             </>
           ) : (
